@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b0d">
+<title>DIABLO AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#100b0d;color:#fff;
+ font-family:Arial,sans-serif;padding:22px;
+}
+header{display:flex;align-items:center;gap:12px}
+.logo{
+ width:48px;height:48px;border-radius:14px;
+ background:#a7192b;display:grid;place-items:center;
+ font-size:27px;font-weight:bold;
+}
+h1{margin:0;font-size:25px;letter-spacing:2px}
+small{color:#aaa}
+main{max-width:600px;margin:45px auto}
+h2{font-size:27px}
+p{color:#aaa;line-height:1.5}
+.card{
+ background:#1d171a;border:1px solid #38252c;
+ border-radius:17px;padding:19px;margin-top:22px;
+}
+label{display:block;margin-bottom:12px;font-weight:bold}
+textarea{
+ width:100%;min-height:125px;background:#100d0f;
+ color:white;border:1px solid #49333a;
+ border-radius:12px;padding:14px;font-size:16px;
+ resize:vertical;
+}
+button{
+ width:100%;padding:15px;border:0;border-radius:12px;
+ background:#b51d32;color:white;font-size:16px;
+ font-weight:bold;margin-top:14px;
+}
+button:active{opacity:.8}
+.secondary{background:#302329}
+input[type=file]{width:100%;color:#bbb}
+#preview{max-width:100%;margin-top:12px;border-radius:12px}
+#status{color:#ff8795;margin-top:15px}
+footer{text-align:center;color:#777;margin-top:50px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">D</div>
+ <div>
+  <h1>DIABLO AI</h1>
+  <small>YOUR PERSONAL VIDEO AI</small>
+ </div>
+</header>
+
+<main>
+ <h2>Что создадим сегодня?</h2>
+ <p>Твой личный помощник для создания видео с помощью искусственного интеллекта.</p>
+
+ <section class="card">
+  <label for="prompt">Опиши своё будущее видео</label>
+  <textarea id="prompt" placeholder="Например: семья обнимается в уютной комнате, кинематографический стиль..."></textarea>
+
+  <label style="margin-top:20px">Добавить фотографию</label>
+  <input type="file" id="photo" accept="image/*">
+  <img id="preview" hidden>
+
+  <button onclick="copyPrompt()">КОПИРОВАТЬ ПРОМТ</button>
+  <button class="secondary" onclick="clearForm()">ОЧИСТИТЬ</button>
+  <div id="status"></div>
+ </section>
+
+ <section class="card">
+  <h3>Будущие возможности</h3>
+  <p>🎬 Генерация видео из текста</p>
+  <p>📷 Оживление фотографий</p>
+  <p>🗣️ Озвучка персонажей</p>
+  <p>🎭 Создание мультфильмов</p>
+ </section>
+</main>
+
+<footer>DIABLO AI · VERSION 0.1</footer>
+
+<script>
+const promptBox=document.getElementById('prompt');
+const statusBox=document.getElementById('status');
+
+function copyPrompt(){
+ const text=promptBox.value.trim();
+ if(!text){
+  statusBox.textContent='Сначала напиши описание видео.';
+  return;
+ }
+ if(navigator.clipboard && navigator.clipboard.writeText){
+  navigator.clipboard.writeText(text).then(()=>{
+   statusBox.textContent='Промт скопирован!';
+  }).catch(()=>{
+   statusBox.textContent='Не удалось скопировать. Выдели текст вручную.';
+  });
+ }else{
+  statusBox.textContent='Выдели и скопируй текст вручную.';
+ }
+}
+
+function clearForm(){
+ promptBox.value='';
+ document.getElementById('photo').value='';
+ document.getElementById('preview').hidden=true;
+ statusBox.textContent='Форма очищена.';
+}
+
+document.getElementById('photo').addEventListener('change',function(){
+ const file=this.files[0];
+ if(!file)return;
+ const img=document.getElementById('preview');
+ img.src=URL.createObjectURL(file);
+ img.hidden=false;
+ statusBox.textContent='Фотография добавлена.';
+});
+</script>
+</body>
+</html>
