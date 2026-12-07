@@ -104,7 +104,16 @@ function copyPrompt(){
   statusBox.textContent='Выдели и скопируй текст вручную.';
  }
 }
+async function sendPrompt() {
+    const prompt = document.getElementById("prompt").value.trim();
 
+    if (!prompt) {
+        alert("Сначала напиши запрос для AKIRA!");
+        return;
+    }
+
+    alert("AKIRA получила твой запрос: " + prompt);
+ }
 function clearForm(){
  promptBox.value='';
  document.getElementById('photo').value='';
